@@ -1,0 +1,28 @@
+{
+  "scripts": {
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
+    "qa": "node tests/qa-check.js",
+    "qa:suite": "node tests/comprehensive-qa-suite.js",
+    "syntax": "find src -name '*.js' -print0 | xargs -0 -n1 node --check",
+    "test": "npm run qa",
+    "lint": "npm run qa"
+  },
+  "dependencies": {
+    "bcryptjs": "latest",
+    "cors": "latest",
+    "dotenv": "latest",
+    "exceljs": "latest",
+    "express": "latest",
+    "helmet": "latest",
+    "jsonwebtoken": "latest",
+    "mysql2": "latest",
+    "pdfkit": "latest"
+  },
+  "devDependencies": {
+    "nodemon": "latest"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="60" viewBox="0 0 400 120" preserveAspectRatio="xMidYMid meet">
+  <rect width="400" height="120" fill="none"/>
+  <g fill="#005c2f" font-family="Georgia, serif" font-weight="800">
+    <text x="0" y="48" font-size="48">Jay</text>
+  </g>
+  <g fill="#c99a16" font-family="Georgia, serif" font-weight="800">
+    <text x="120" y="48" font-size="48">Kisan</text>
+  </g>
+  <g fill="#174b33" font-family="Segoe UI, Arial, sans-serif" font-size="12">
+    <text x="0" y="72">Agricultural Solutions &amp; Distribution</text>
+  </g>
+</svg>
