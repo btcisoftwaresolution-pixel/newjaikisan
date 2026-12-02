@@ -9,7 +9,7 @@ const isLocalEnvUrl =
 
 const baseURL =
   (envApiUrl && (!isLocalEnvUrl || isLocalBrowser) ? envApiUrl : '') ||
-  (import.meta.env.PROD ? '/api' : 'http://127.0.0.1:5000/api');
+  (import.meta.env.PROD ? '/api' : 'https://newjaikisan.com/api');
 
 export const api = axios.create({ baseURL });
 

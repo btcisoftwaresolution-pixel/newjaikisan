@@ -17,20 +17,40 @@ app.use(
   })
 );
 
-// CORS configuration with whitelisting
+// CORS configuration with whitelisting (always allow same-host requests)
+function isSameHostOrigin(origin, req) {
+  try {
+    const originHost = new URL(origin).host;
+    const forwardedHost = req.headers['x-forwarded-host'];
+    const requestHosts = [
+      req.headers.host,
+      ...(forwardedHost ? forwardedHost.split(',').map((h) => h.trim()) : []),
+    ].filter(Boolean);
+    return requestHosts.includes(originHost);
+  } catch {
+    return false;
+  }
+}
+
 app.use(
-  cors({
-    origin: (origin, callback) => {
-      // Allow requests with no origin (like mobile apps, curl, server-to-server)
-      if (!origin) return callback(null, true);
-      if (env.CORS.origin.includes(origin) || !env.isProduction) {
-        return callback(null, true);
-      }
+  cors((req, callback) => {
+    const origin = req.headers.origin;
+    const isAllowed =
+      !origin ||
+      !env.isProduction ||
+      env.CORS.origin.includes(origin) ||
+      isSameHostOrigin(origin, req);
+
+    if (!isAllowed) {
       return callback(new Error('CORS policy: Not allowed by CORS whitelist'));
-    },
-    credentials: true,
-    methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Authorization'],
+    }
+
+    return callback(null, {
+      origin: origin || true,
+      credentials: true,
+      methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+      allowedHeaders: ['Content-Type', 'Authorization'],
+    });
   })
 );
 
