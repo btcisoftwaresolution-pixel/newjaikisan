@@ -1,6 +1,15 @@
 import axios from 'axios';
 
-const baseURL = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '/api' : 'http://127.0.0.1:5000/api');
+const envApiUrl = import.meta.env.VITE_API_URL?.trim();
+const isLocalBrowser =
+  typeof window !== 'undefined' &&
+  (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+const isLocalEnvUrl =
+  Boolean(envApiUrl) && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?(\/|$)/i.test(envApiUrl);
+
+const baseURL =
+  (envApiUrl && (!isLocalEnvUrl || isLocalBrowser) ? envApiUrl : '') ||
+  (import.meta.env.PROD ? '/api' : 'http://127.0.0.1:5000/api');
 
 export const api = axios.create({ baseURL });
 
