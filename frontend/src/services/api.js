@@ -1,6 +1,12 @@
 import axios from 'axios';
 
-const envApiUrl = import.meta.env.VITE_API_URL?.trim();
+function normalizeApiBaseUrl(url) {
+  const cleaned = url ? url.trim().replace(/\/+$/, '') : '';
+  if (!cleaned) return '';
+  return cleaned.endsWith('/api') ? cleaned : `${cleaned}/api`;
+}
+
+const envApiUrl = normalizeApiBaseUrl(import.meta.env.VITE_API_URL);
 const isLocalBrowser =
   typeof window !== 'undefined' &&
   (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
