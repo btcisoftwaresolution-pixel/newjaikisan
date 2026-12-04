@@ -57,16 +57,16 @@ export default function FranchiseRequests() {
 
   return (
     <Stack spacing={3}>
-      <Paper sx={{ p: 3 }}>
-        <Typography variant="h5" fontWeight={700}>
+      <Paper sx={{ p: { xs: 2, sm: 3 } }}>
+        <Typography variant="h5" className="page-title">
           Franchise Request Details
         </Typography>
-        <Typography color="text.secondary">
+        <Typography color="text.secondary" sx={{ mt: 0.5 }}>
           View request history with status progress for the selected franchise.
         </Typography>
       </Paper>
 
-      <Paper sx={{ p: 3 }}>
+      <Paper sx={{ p: { xs: 2, sm: 3 } }}>
         {loading ? (
           <Box sx={{ py: 4, textAlign: 'center' }}>
             <CircularProgress />

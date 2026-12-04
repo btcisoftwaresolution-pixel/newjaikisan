@@ -203,44 +203,44 @@ export default function Sales() {
 
   return (
     <Stack spacing={2}>
-      <Paper className="surface-card" sx={{ p: 3 }}>
+      <Paper className="surface-card" sx={{ p: { xs: 2, sm: 3 } }}>
         <Typography variant="h5" className="page-title">Sale Entry</Typography>
         {msg && <Alert severity="success" sx={{ my: 1 }}>{msg}</Alert>}
         {err && <Alert severity="error" sx={{ my: 1 }}>{err}</Alert>}
         <form onSubmit={submit}>
-          <Grid container spacing={2} sx={{ mt: 1 }}>
+          <Grid container spacing={2} sx={{ mt: 1 }} alignItems="stretch">
             {isAdmin && (
-              <Grid item xs={12} md={3}>
+              <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
                 <TextField required select fullWidth label="Franchise" value={form.franchise_id} onChange={(e) => set('franchise_id', e.target.value)}>
                   {fr.map((f) => <MenuItem key={f.id} value={f.id}>{f.franchise_name}</MenuItem>)}
                 </TextField>
               </Grid>
             )}
-            <Grid item xs={12} md={isAdmin ? 3 : 4}>
+            <Grid size={{ xs: 12, sm: 6, lg: isAdmin ? 3 : 4 }}>
               <TextField required fullWidth label="Customer Name" value={form.customer_name} onChange={(e) => set('customer_name', e.target.value)} />
             </Grid>
-            <Grid item xs={12} md={2}>
+            <Grid size={{ xs: 12, sm: 4, lg: 2 }}>
               <TextField select fullWidth label="Payment" value={form.payment_type} onChange={(e) => set('payment_type', e.target.value)}>
                 <MenuItem value="Cash">Cash</MenuItem>
                 <MenuItem value="Online">Online</MenuItem>
               </TextField>
             </Grid>
-            <Grid item xs={12} md={isAdmin ? 4 : 5}>
+            <Grid size={{ xs: 12, sm: 8, lg: isAdmin ? 4 : 6 }}>
               <TextField required select fullWidth label="Product Model" value={form.product_model_id} onChange={(e) => setForm({ ...form, product_model_id: e.target.value, rate: '' })}>
                 {models.map((m) => <MenuItem key={m.model_id} value={m.model_id}>{m.product_name} / {m.model_name} / {m.size}</MenuItem>)}
               </TextField>
             </Grid>
-            <Grid item xs={12} md={2}>
+            <Grid size={{ xs: 12, sm: 3, lg: 2 }}>
               <TextField required type="number" fullWidth label="Qty" value={form.qty} onChange={(e) => set('qty', e.target.value)} />
             </Grid>
-            <Grid item xs={12} md={2}>
+            <Grid size={{ xs: 12, sm: 3, lg: 2 }}>
               <TextField required type="number" fullWidth label="Rate" value={form.rate} onChange={(e) => set('rate', e.target.value)} />
             </Grid>
-            <Grid item xs={12} md={2}>
+            <Grid size={{ xs: 12, sm: 3, lg: 2 }}>
               <TextField disabled fullWidth label="Amount" value={(Number(form.qty || 0) * Number(form.rate || 0)).toFixed(2)} />
             </Grid>
-            <Grid item xs={12} md={2}>
-              <Button type="submit" variant="contained" disabled={loading}>Save Sale</Button>
+            <Grid size={{ xs: 12, sm: 3, lg: 2 }} sx={{ display: 'flex' }}>
+              <Button type="submit" variant="contained" fullWidth disabled={loading} sx={{ minHeight: 44 }}>Save Sale</Button>
             </Grid>
           </Grid>
         </form>
@@ -284,10 +284,10 @@ export default function Sales() {
         <DialogContent dividers>
           <form id="edit-sale-form" onSubmit={saveEdit}>
             <Grid container spacing={2} sx={{ mt: 1 }}>
-              <Grid item xs={12} md={6}>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <TextField required fullWidth label="Customer Name" value={editForm.customer_name} onChange={(e) => setEditForm({ ...editForm, customer_name: e.target.value })} />
               </Grid>
-              <Grid item xs={12} md={6}>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <TextField select fullWidth label="Payment" value={editForm.payment_type} onChange={(e) => setEditForm({ ...editForm, payment_type: e.target.value })}>
                   <MenuItem value="Cash">Cash</MenuItem>
                   <MenuItem value="Online">Online</MenuItem>
@@ -316,20 +316,20 @@ export default function Sales() {
         onClose={closeInvoice}
         fullWidth
         maxWidth="xl"
-        PaperProps={{ sx: { width: '85vw', height: '85vh', maxHeight: '85vh' } }}
+        PaperProps={{ sx: { width: { xs: 'calc(100% - 16px)', sm: '92vw', lg: '85vw' }, maxWidth: '1000px', height: { xs: '92vh', sm: '85vh' }, maxHeight: { xs: '92vh', sm: '85vh' }, m: { xs: 1, sm: 2 } } }}
       >
-        <DialogTitle sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', pr: 1 }}>
-          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
-            <Box component="img" src={logo} alt="New Jai Kisan" sx={{ width: 30, height: 30, borderRadius: '50%', border: '1px solid #dce7e1' }} />
-            <Typography variant="h6" sx={{ fontWeight: 700 }}>Invoice Preview</Typography>
+        <DialogTitle sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 1, px: { xs: 2, sm: 3 }, py: 1.5 }}>
+          <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25 }}>
+            <Box component="img" src={logo} alt="New Jai Kisan" sx={{ width: 30, height: 30, borderRadius: '50%', border: '1px solid #dce7e1', flexShrink: 0 }} />
+            <Typography variant="h6" sx={{ fontWeight: 700, fontSize: { xs: '1rem', sm: '1.25rem' } }}>Invoice Preview</Typography>
           </Box>
-          <Box>
-            <Button startIcon={<PrintIcon />} size="small" variant="contained" color="success" onClick={printInvoice} sx={{ mr: 1 }}>Print</Button>
-            <Button startIcon={<GetAppIcon />} size="small" variant="outlined" onClick={downloadPdf} sx={{ mr: 1 }}>Download PDF</Button>
-            <IconButton onClick={closeInvoice} size="small"><CloseIcon /></IconButton>
-          </Box>
+          <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" useFlexGap>
+            <Button startIcon={<PrintIcon />} size="small" variant="contained" color="success" onClick={printInvoice}>Print</Button>
+            <Button startIcon={<GetAppIcon />} size="small" variant="outlined" onClick={downloadPdf}>Download PDF</Button>
+            <IconButton onClick={closeInvoice} size="small" aria-label="Close invoice preview" sx={{ width: 36, height: 36 }}><CloseIcon /></IconButton>
+          </Stack>
         </DialogTitle>
-        <DialogContent dividers sx={{ p: 2, overflowY: 'auto', maxHeight: 'calc(85vh - 64px)', display: 'flex', justifyContent: 'center' }}>
+        <DialogContent dividers sx={{ p: { xs: 1, sm: 2 }, overflowY: 'auto', overflowX: 'auto', display: 'flex', justifyContent: 'center', alignItems: 'flex-start' }}>
           {invoiceLoading ? (
             <Box sx={{ py: 6, textAlign: 'center' }}><CircularProgress /></Box>
             ) : invoiceSale ? (

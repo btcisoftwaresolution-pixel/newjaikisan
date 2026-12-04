@@ -141,19 +141,19 @@ export default function Dashboard(){
     {err && <Alert severity="error">{err}</Alert>}
     <Grid container spacing={2}>
       {kpiConfig.map((card) => (
-        <Grid item xs={12} sm={6} md={3} key={card.key}>
-          <Paper className="surface-card" sx={{ p: 3, height: '100%' }}>
+        <Grid size={{ xs: 12, sm: 6, lg: 3 }} key={card.key}>
+          <Paper className="surface-card" sx={{ p: { xs: 2, sm: 2.5, md: 3 }, height: '100%' }}>
             <Stack direction="row" justifyContent="space-between" alignItems="center" sx={{ mb: 2 }}>
               <Typography variant="body2" color="text.secondary">{card.label}</Typography>
-              <Box sx={{ p: 1, borderRadius: 2, bgcolor: 'primary.main', color: 'white', display: 'flex' }}>{card.icon}</Box>
+              <Box sx={{ p: 1, borderRadius: 2, bgcolor: 'primary.main', color: 'white', display: 'flex', flexShrink: 0 }}>{card.icon}</Box>
             </Stack>
-            {loading ? <CircularProgress size={24} /> : <Typography variant="h3" fontWeight={800}>{summary.kpis[card.key] ?? 0}</Typography>}
+            {loading ? <CircularProgress size={24} /> : <Typography variant="h3" fontWeight={800} sx={{ fontSize: { xs: '1.75rem', sm: '2.25rem', md: '2.5rem' } }}>{summary.kpis[card.key] ?? 0}</Typography>}
           </Paper>
         </Grid>
       ))}
     </Grid>
 
-    <Paper className="surface-card" sx={{ p: { xs: 2, md: 3 } }}>
+    <Paper className="surface-card" sx={{ p: { xs: 2, sm: 2.5, md: 3 } }}>
       <Stack direction={{ xs: 'column', md: 'row' }} justifyContent="space-between" spacing={2} sx={{ mb: 2 }}>
         <Box>
           <Typography variant="h6" fontWeight={700}>Franchise Summary</Typography>
@@ -168,7 +168,7 @@ export default function Dashboard(){
           sx={{ width: { xs: '100%', md: 260 } }}
         />
       </Stack>
-      {loading ? <Box sx={{ py: 4, textAlign: 'center' }}><CircularProgress /></Box> : !filteredRows.length ? <Box sx={{ py: 6, textAlign: 'center', color: 'text.secondary' }}>No franchise data available.</Box> : <>
+      {loading ? <Box sx={{ py: 4, textAlign: 'center' }}><CircularProgress /></Box> : !filteredRows.length ? <Box sx={{ py: 6, textAlign: 'center', color: 'text.secondary' }}>No franchise data available.</Box> : <Box className="table-shell">
         <Table size="small" sx={{ '& tbody tr:hover': { bgcolor: 'grey.50' } }}>
           <TableHead>
             <TableRow>
@@ -204,7 +204,7 @@ export default function Dashboard(){
           </TableBody>
         </Table>
         <TablePagination component="div" count={filteredRows.length} page={page} rowsPerPage={rowsPerPage} onPageChange={handleChangePage} onRowsPerPageChange={handleChangeRowsPerPage} rowsPerPageOptions={[5, 10, 25]} />
-      </>}
+      </Box>}
     </Paper>
 
     <Dialog open={editOpen} onClose={() => setEditOpen(false)} maxWidth="sm" fullWidth>
@@ -212,10 +212,10 @@ export default function Dashboard(){
       <DialogContent dividers>
         <Box component="form" id="edit-franchise-form" onSubmit={saveEdit} sx={{ mt: 1 }}>
           <Grid container spacing={2}>
-            <Grid item xs={12} md={6}><TextField required fullWidth label="Franchise Name" value={editForm.franchise_name} onChange={(e) => setEditForm({ ...editForm, franchise_name: e.target.value })} /></Grid>
-            <Grid item xs={12} md={6}><TextField required fullWidth label="City" value={editForm.city} onChange={(e) => setEditForm({ ...editForm, city: e.target.value })} /></Grid>
-            <Grid item xs={12} md={6}><TextField required fullWidth label="Phone Number" value={editForm.mobile} onChange={(e) => setEditForm({ ...editForm, mobile: e.target.value })} /></Grid>
-            <Grid item xs={12} md={6}><TextField select fullWidth label="Status" value={editForm.status} onChange={(e) => setEditForm({ ...editForm, status: e.target.value })}>
+            <Grid size={{ xs: 12, sm: 6 }}><TextField required fullWidth label="Franchise Name" value={editForm.franchise_name} onChange={(e) => setEditForm({ ...editForm, franchise_name: e.target.value })} /></Grid>
+            <Grid size={{ xs: 12, sm: 6 }}><TextField required fullWidth label="City" value={editForm.city} onChange={(e) => setEditForm({ ...editForm, city: e.target.value })} /></Grid>
+            <Grid size={{ xs: 12, sm: 6 }}><TextField required fullWidth label="Phone Number" value={editForm.mobile} onChange={(e) => setEditForm({ ...editForm, mobile: e.target.value })} /></Grid>
+            <Grid size={{ xs: 12, sm: 6 }}><TextField select fullWidth label="Status" value={editForm.status} onChange={(e) => setEditForm({ ...editForm, status: e.target.value })}>
               <MenuItem value="Active">Active</MenuItem>
               <MenuItem value="Inactive">Inactive</MenuItem>
             </TextField></Grid>
@@ -240,10 +240,10 @@ export default function Dashboard(){
     <Dialog open={stockModal.open} onClose={() => setStockModal({ ...stockModal, open: false })} maxWidth="md" fullWidth>
       <DialogTitle>Stock Details</DialogTitle>
       <DialogContent dividers>
-        {stockModal.loading ? <Box sx={{ py: 4, textAlign: 'center' }}><CircularProgress /></Box> : stockModal.error ? <Alert severity="error">{stockModal.error}</Alert> : !stockModal.rows.length ? <Typography color="text.secondary">No stock entries found.</Typography> : <Table size="small">
+        {stockModal.loading ? <Box sx={{ py: 4, textAlign: 'center' }}><CircularProgress /></Box> : stockModal.error ? <Alert severity="error">{stockModal.error}</Alert> : !stockModal.rows.length ? <Typography color="text.secondary">No stock entries found.</Typography> : <Box className="table-shell"><Table size="small">
           <TableHead><TableRow><TableCell>Product Name</TableCell><TableCell>Model</TableCell><TableCell>Quantity</TableCell><TableCell>Size</TableCell><TableCell>Other Details</TableCell></TableRow></TableHead>
           <TableBody>{stockModal.rows.map((row, idx) => <TableRow key={idx}><TableCell>{row.product_name}</TableCell><TableCell>{row.model_name}</TableCell><TableCell>{row.quantity}</TableCell><TableCell>{row.size}</TableCell><TableCell>{row.selling_price ? `₹${row.selling_price}` : '—'}</TableCell></TableRow>)}</TableBody>
-        </Table>}
+        </Table></Box>}
       </DialogContent>
     </Dialog>
   </Stack>;

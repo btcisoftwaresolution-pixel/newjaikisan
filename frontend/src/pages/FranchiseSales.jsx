@@ -48,15 +48,15 @@ export default function FranchiseSales() {
 
   return (
     <Stack spacing={3}>
-      <Paper sx={{ p: 3 }}>
-        <Typography variant="h5" fontWeight={700}>
+      <Paper sx={{ p: { xs: 2, sm: 3 } }}>
+        <Typography variant="h5" className="page-title">
           Franchise Sales Details
         </Typography>
-        <Typography color="text.secondary">
+        <Typography color="text.secondary" sx={{ mt: 0.5 }}>
           Current month and filtered sales history for the selected franchise.
         </Typography>
         <Grid container spacing={2} sx={{ mt: 1 }}>
-          <Grid item xs={12} md={4}>
+          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
             <TextField
               fullWidth
               label="From Date"
@@ -66,7 +66,7 @@ export default function FranchiseSales() {
               onChange={(e) => setFilters({ ...filters, from: e.target.value })}
             />
           </Grid>
-          <Grid item xs={12} md={4}>
+          <Grid size={{ xs: 12, sm: 6, md: 4 }}>
             <TextField
               fullWidth
               label="To Date"
@@ -76,9 +76,9 @@ export default function FranchiseSales() {
               onChange={(e) => setFilters({ ...filters, to: e.target.value })}
             />
           </Grid>
-          <Grid item xs={12} md={4}>
+          <Grid size={{ xs: 12, md: 4 }}>
             <Stack direction="row" spacing={1} sx={{ height: '100%', alignItems: 'center' }}>
-              <Button variant="contained" onClick={() => load(filters)}>
+              <Button variant="contained" onClick={() => load(filters)} sx={{ flex: { xs: 1, md: 'initial' }, minHeight: 44 }}>
                 Filter
               </Button>
               <Button
@@ -86,6 +86,7 @@ export default function FranchiseSales() {
                   setFilters({ from: '', to: '' });
                   load({ from: '', to: '' });
                 }}
+                sx={{ flex: { xs: 1, md: 'initial' }, minHeight: 44 }}
               >
                 Reset
               </Button>
@@ -94,7 +95,7 @@ export default function FranchiseSales() {
         </Grid>
       </Paper>
 
-      <Paper sx={{ p: 3 }}>
+      <Paper sx={{ p: { xs: 2, sm: 3 } }}>
         {loading ? (
           <Box sx={{ py: 4, textAlign: 'center' }}>
             <CircularProgress />

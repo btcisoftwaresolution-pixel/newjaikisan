@@ -148,32 +148,32 @@ export default function Requests() {
 
   return (
     <Stack spacing={2}>
-      <Paper className="surface-card" sx={{ p: 3 }}>
+      <Paper className="surface-card" sx={{ p: { xs: 2, sm: 3 } }}>
         <Typography variant="h5" className="page-title">Product Request Entry</Typography>
         {msg && <Alert severity="success" sx={{ my: 1 }}>{msg}</Alert>}
         {err && <Alert severity="error" sx={{ my: 1 }}>{err}</Alert>}
         <form onSubmit={submit}>
           <Grid container spacing={2} sx={{ mt: 1 }}>
             {isAdmin && (
-              <Grid item xs={12} md={3}>
+              <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
                 <TextField required select fullWidth label="Franchise" value={form.franchise_id} onChange={(e) => set('franchise_id', e.target.value)}>
                   {fr.map((f) => <MenuItem key={f.id} value={f.id}>{f.franchise_name}</MenuItem>)}
                 </TextField>
               </Grid>
             )}
-            <Grid item xs={12} md={isAdmin ? 4 : 5}>
+            <Grid size={{ xs: 12, sm: 6, lg: isAdmin ? 4 : 5 }}>
               <TextField required select fullWidth label="Product Model" value={form.product_model_id} onChange={(e) => set('product_model_id', e.target.value)}>
                 {models.map((m) => <MenuItem key={m.model_id} value={m.model_id}>{m.product_name} / {m.model_name} / {m.size}</MenuItem>)}
               </TextField>
             </Grid>
-            <Grid item xs={12} md={2}>
+            <Grid size={{ xs: 12, sm: 4, lg: 2 }}>
               <TextField required type="number" fullWidth label="Qty" value={form.qty} onChange={(e) => set('qty', e.target.value)} />
             </Grid>
-            <Grid item xs={12} md={3}>
+            <Grid size={{ xs: 12, sm: 8, lg: isAdmin ? 3 : 5 }}>
               <TextField fullWidth label="Remarks" value={form.remarks} onChange={(e) => set('remarks', e.target.value)} />
             </Grid>
-            <Grid item xs={12}>
-              <Button type="submit" variant="contained" disabled={loading}>Create Request</Button>
+            <Grid size={{ xs: 12 }}>
+              <Button type="submit" variant="contained" disabled={loading} sx={{ width: { xs: '100%', sm: 'auto' }, minHeight: 44 }}>Create Request</Button>
             </Grid>
           </Grid>
         </form>
@@ -228,10 +228,10 @@ export default function Requests() {
         <DialogContent dividers>
           <form id="edit-request-form" onSubmit={saveEdit}>
             <Grid container spacing={2} sx={{ mt: 1 }}>
-              <Grid item xs={12} md={6}>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <TextField required fullWidth label="Qty" type="number" value={editForm.qty} onChange={(e) => setEditForm({ ...editForm, qty: e.target.value })} />
               </Grid>
-              <Grid item xs={12} md={6}>
+              <Grid size={{ xs: 12, sm: 6 }}>
                 <TextField fullWidth label="Remarks" value={editForm.remarks} onChange={(e) => setEditForm({ ...editForm, remarks: e.target.value })} />
               </Grid>
             </Grid>

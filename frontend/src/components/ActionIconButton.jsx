@@ -10,5 +10,5 @@ const config = {
 export default function ActionIconButton({ action, disabled = false, onClick }) {
   const item = config[action];
   const Icon = item.icon;
-  return <Tooltip title={item.label} arrow><span><IconButton size="small" aria-label={item.label} disabled={disabled} onClick={onClick} sx={{ width: 34, height: 34, color: item.color, '&:hover': { bgcolor: item.hover }, '&.Mui-disabled': { color: 'action.disabled' } }}><Icon fontSize="small" /></IconButton></span></Tooltip>;
+  return <Tooltip title={item.label} arrow><span><IconButton size="small" aria-label={item.label} disabled={disabled} onClick={onClick} sx={{ width: { xs: 40, sm: 34 }, height: { xs: 40, sm: 34 }, color: item.color, '&:hover': { bgcolor: item.hover }, '&.Mui-disabled': { color: 'action.disabled' } }}><Icon fontSize="small" /></IconButton></span></Tooltip>;
 }

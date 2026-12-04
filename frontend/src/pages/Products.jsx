@@ -113,7 +113,7 @@ export default function Products() {
 
   return (
     <Stack spacing={3}>
-      <Paper className="surface-card" sx={{ p: 3 }}>
+      <Paper className="surface-card" sx={{ p: { xs: 2, sm: 3 } }}>
         <Typography variant="h5" className="page-title">
           Product Catalog
         </Typography>
@@ -134,7 +134,7 @@ export default function Products() {
 
         <Box component="form" onSubmit={handleSubmit} sx={{ mt: 1 }}>
           <Grid container spacing={2}>
-            <Grid item xs={12} md={5}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 required
                 fullWidth
@@ -143,7 +143,7 @@ export default function Products() {
                 onChange={(e) => handleFieldChange('product_name', e.target.value)}
               />
             </Grid>
-            <Grid item xs={12} md={5}>
+            <Grid size={{ xs: 12, sm: 6 }}>
               <TextField
                 required
                 fullWidth
@@ -154,9 +154,9 @@ export default function Products() {
             </Grid>
 
             {form.models.map((model, index) => (
-              <Grid item xs={12} key={index}>
+              <Grid size={{ xs: 12 }} key={index}>
                 <Grid container spacing={1.5} alignItems="center">
-                  <Grid item xs={12} md={3}>
+                  <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
                     <TextField
                       required
                       fullWidth
@@ -165,7 +165,7 @@ export default function Products() {
                       onChange={(e) => handleModelChange(index, 'model_name', e.target.value)}
                     />
                   </Grid>
-                  <Grid item xs={12} md={3}>
+                  <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
                     <TextField
                       fullWidth
                       label="Size"
@@ -173,7 +173,7 @@ export default function Products() {
                       onChange={(e) => handleModelChange(index, 'size', e.target.value)}
                     />
                   </Grid>
-                  <Grid item xs={12} md={2}>
+                  <Grid size={{ xs: 12, sm: 5, lg: 2.5 }}>
                     <TextField
                       required
                       type="number"
@@ -183,7 +183,7 @@ export default function Products() {
                       onChange={(e) => handleModelChange(index, 'mrp', e.target.value)}
                     />
                   </Grid>
-                  <Grid item xs={12} md={2}>
+                  <Grid size={{ xs: 12, sm: 5, lg: 2.5 }}>
                     <TextField
                       required
                       type="number"
@@ -193,12 +193,13 @@ export default function Products() {
                       onChange={(e) => handleModelChange(index, 'selling_price', e.target.value)}
                     />
                   </Grid>
-                  <Grid item xs={12} md={2}>
+                  <Grid size={{ xs: 12, sm: 2, lg: 1 }} sx={{ display: 'flex', justifyContent: { xs: 'flex-end', sm: 'center' } }}>
                     <IconButton
                       color="error"
                       aria-label="Remove product model"
                       disabled={form.models.length === 1}
                       onClick={() => removeModelRow(index)}
+                      sx={{ width: 42, height: 42 }}
                     >
                       <DeleteIcon />
                     </IconButton>
@@ -207,22 +208,25 @@ export default function Products() {
               </Grid>
             ))}
 
-            <Grid item xs={12} sx={{ pt: 2 }}>
-              <Button
-                variant="outlined"
-                startIcon={<AddIcon />}
-                onClick={addModelRow}
-                sx={{ mr: 1.5 }}
-              >
-                Add Model
-              </Button>
-              <Button
-                type="submit"
-                variant="contained"
-                disabled={loading}
-              >
-                {loading ? 'Saving...' : 'Save Product'}
-              </Button>
+            <Grid size={{ xs: 12 }} sx={{ pt: 1 }}>
+              <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5}>
+                <Button
+                  variant="outlined"
+                  startIcon={<AddIcon />}
+                  onClick={addModelRow}
+                  sx={{ width: { xs: '100%', sm: 'auto' }, minHeight: 44 }}
+                >
+                  Add Model
+                </Button>
+                <Button
+                  type="submit"
+                  variant="contained"
+                  disabled={loading}
+                  sx={{ width: { xs: '100%', sm: 'auto' }, minHeight: 44 }}
+                >
+                  {loading ? 'Saving...' : 'Save Product'}
+                </Button>
+              </Stack>
             </Grid>
           </Grid>
         </Box>

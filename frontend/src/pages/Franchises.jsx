@@ -132,13 +132,13 @@ export default function Franchises() {
   const keys = useMemo(() => ['id', 'franchise_name', 'city', 'address', 'mobile', 'status'], []);
 
   return <Stack spacing={2}>
-    <Paper className="surface-card" sx={{ p: 3 }}>
-      <Stack direction={{ xs: 'column', md: 'row' }} justifyContent="space-between" alignItems={{ xs: 'flex-start', md: 'center' }} spacing={2}>
+    <Paper className="surface-card" sx={{ p: { xs: 2, sm: 3 } }}>
+      <Stack direction={{ xs: 'column', sm: 'row' }} justifyContent="space-between" alignItems={{ xs: 'stretch', sm: 'center' }} spacing={2}>
         <Box>
           <Typography variant="h5" className="page-title">Franchise Management</Typography>
           <Typography className="page-copy">Admin can create a franchise, assign a linked franchise owner login, and manage access.</Typography>
         </Box>
-        {isAdmin && <Button variant="contained" onClick={() => { setOpen(true); setForm(blank); }}>Add Franchise</Button>}
+        {isAdmin && <Button variant="contained" onClick={() => { setOpen(true); setForm(blank); }} sx={{ width: { xs: '100%', sm: 'auto' }, flexShrink: 0, minHeight: 44 }}>Add Franchise</Button>}
       </Stack>
       {msg && <Alert severity="success" sx={{ my: 1 }}>{msg}</Alert>}
       {err && <Alert severity="error" sx={{ my: 1 }}>{err}</Alert>}
@@ -154,14 +154,14 @@ export default function Franchises() {
       <DialogContent dividers>
         <form id="create-franchise-form" onSubmit={submit}>
           <Grid container spacing={2} sx={{ mt: 1 }}>
-            <Grid item xs={12} md={6}><TextField required fullWidth label="Franchise Name" value={form.franchise_name} onChange={(e) => set('franchise_name', e.target.value)} error={Boolean(errors.franchise_name)} helperText={errors.franchise_name} /></Grid>
-            <Grid item xs={12} md={6}><TextField required fullWidth label="Owner / Operator Name" value={form.owner_name} onChange={(e) => set('owner_name', e.target.value)} error={Boolean(errors.owner_name)} helperText={errors.owner_name} /></Grid>
-            <Grid item xs={12} md={6}><TextField required fullWidth label="Email" value={form.email} onChange={(e) => set('email', e.target.value)} error={Boolean(errors.email)} helperText={errors.email} /></Grid>
-            <Grid item xs={12} md={6}><TextField required fullWidth label="Phone Number" value={form.mobile} onChange={(e) => set('mobile', e.target.value)} error={Boolean(errors.mobile)} helperText={errors.mobile} /></Grid>
-            <Grid item xs={12} md={6}><TextField required fullWidth label="City" value={form.city} onChange={(e) => set('city', e.target.value)} error={Boolean(errors.city)} helperText={errors.city} /></Grid>
-            <Grid item xs={12} md={6}><TextField select fullWidth label="Status" value={form.status} onChange={(e) => set('status', e.target.value)}><MenuItem value="Active">Active</MenuItem><MenuItem value="Inactive">Inactive</MenuItem></TextField></Grid>
-            <Grid item xs={12}><TextField fullWidth label="Address" value={form.address} onChange={(e) => set('address', e.target.value)} multiline minRows={2} /></Grid>
-            <Grid item xs={12}><TextField fullWidth label="Default Password" value={form.password} onChange={(e) => set('password', e.target.value)} helperText="Leave as Franchise@123 unless you want a different start password" /></Grid>
+            <Grid size={{ xs: 12, sm: 6 }}><TextField required fullWidth label="Franchise Name" value={form.franchise_name} onChange={(e) => set('franchise_name', e.target.value)} error={Boolean(errors.franchise_name)} helperText={errors.franchise_name} /></Grid>
+            <Grid size={{ xs: 12, sm: 6 }}><TextField required fullWidth label="Owner / Operator Name" value={form.owner_name} onChange={(e) => set('owner_name', e.target.value)} error={Boolean(errors.owner_name)} helperText={errors.owner_name} /></Grid>
+            <Grid size={{ xs: 12, sm: 6 }}><TextField required fullWidth label="Email" value={form.email} onChange={(e) => set('email', e.target.value)} error={Boolean(errors.email)} helperText={errors.email} /></Grid>
+            <Grid size={{ xs: 12, sm: 6 }}><TextField required fullWidth label="Phone Number" value={form.mobile} onChange={(e) => set('mobile', e.target.value)} error={Boolean(errors.mobile)} helperText={errors.mobile} /></Grid>
+            <Grid size={{ xs: 12, sm: 6 }}><TextField required fullWidth label="City" value={form.city} onChange={(e) => set('city', e.target.value)} error={Boolean(errors.city)} helperText={errors.city} /></Grid>
+            <Grid size={{ xs: 12, sm: 6 }}><TextField select fullWidth label="Status" value={form.status} onChange={(e) => set('status', e.target.value)}><MenuItem value="Active">Active</MenuItem><MenuItem value="Inactive">Inactive</MenuItem></TextField></Grid>
+            <Grid size={{ xs: 12 }}><TextField fullWidth label="Address" value={form.address} onChange={(e) => set('address', e.target.value)} multiline minRows={2} /></Grid>
+            <Grid size={{ xs: 12 }}><TextField fullWidth label="Default Password" value={form.password} onChange={(e) => set('password', e.target.value)} helperText="Leave as Franchise@123 unless you want a different start password" /></Grid>
           </Grid>
         </form>
       </DialogContent>
@@ -176,11 +176,11 @@ export default function Franchises() {
       <DialogContent dividers>
         <form id="edit-franchise-form" onSubmit={saveEdit}>
           <Grid container spacing={2} sx={{ mt: 1 }}>
-            <Grid item xs={12} md={6}><TextField required fullWidth label="Franchise Name" value={editForm.franchise_name} onChange={(e) => setEditForm({ ...editForm, franchise_name: e.target.value })} /></Grid>
-            <Grid item xs={12} md={6}><TextField required fullWidth label="City" value={editForm.city} onChange={(e) => setEditForm({ ...editForm, city: e.target.value })} /></Grid>
-            <Grid item xs={12} md={6}><TextField required fullWidth label="Phone Number" value={editForm.mobile} onChange={(e) => setEditForm({ ...editForm, mobile: e.target.value })} /></Grid>
-            <Grid item xs={12} md={6}><TextField select fullWidth label="Status" value={editForm.status} onChange={(e) => setEditForm({ ...editForm, status: e.target.value })}><MenuItem value="Active">Active</MenuItem><MenuItem value="Inactive">Inactive</MenuItem></TextField></Grid>
-            <Grid item xs={12}><TextField fullWidth label="Address" value={editForm.address} onChange={(e) => setEditForm({ ...editForm, address: e.target.value })} multiline minRows={2} /></Grid>
+            <Grid size={{ xs: 12, sm: 6 }}><TextField required fullWidth label="Franchise Name" value={editForm.franchise_name} onChange={(e) => setEditForm({ ...editForm, franchise_name: e.target.value })} /></Grid>
+            <Grid size={{ xs: 12, sm: 6 }}><TextField required fullWidth label="City" value={editForm.city} onChange={(e) => setEditForm({ ...editForm, city: e.target.value })} /></Grid>
+            <Grid size={{ xs: 12, sm: 6 }}><TextField required fullWidth label="Phone Number" value={editForm.mobile} onChange={(e) => setEditForm({ ...editForm, mobile: e.target.value })} /></Grid>
+            <Grid size={{ xs: 12, sm: 6 }}><TextField select fullWidth label="Status" value={editForm.status} onChange={(e) => setEditForm({ ...editForm, status: e.target.value })}><MenuItem value="Active">Active</MenuItem><MenuItem value="Inactive">Inactive</MenuItem></TextField></Grid>
+            <Grid size={{ xs: 12 }}><TextField fullWidth label="Address" value={editForm.address} onChange={(e) => setEditForm({ ...editForm, address: e.target.value })} multiline minRows={2} /></Grid>
           </Grid>
         </form>
       </DialogContent>

@@ -323,9 +323,9 @@ export default function Reports() {
   return (
     <Stack spacing={3}>
       {/* Header Banner */}
-      <Paper className="surface-card" sx={{ p: { xs: 2.5, md: 3.5 } }}>
-        <Stack direction={{ xs: 'column', md: 'row' }} justifyContent="space-between" alignItems={{ md: 'center' }} spacing={2}>
-          <Box>
+      <Paper className="surface-card" sx={{ p: { xs: 2, sm: 2.5, md: 3.5 } }}>
+        <Stack direction={{ xs: 'column', lg: 'row' }} justifyContent="space-between" alignItems={{ xs: 'stretch', lg: 'center' }} spacing={2}>
+          <Box sx={{ minWidth: 0 }}>
             <Stack direction="row" alignItems="center" spacing={1.5}>
               <Box
                 sx={{
@@ -337,11 +337,12 @@ export default function Reports() {
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
+                  flexShrink: 0,
                 }}
               >
                 <AssessmentIcon fontSize="medium" />
               </Box>
-              <Box>
+              <Box sx={{ minWidth: 0 }}>
                 <Typography variant="h5" className="page-title" sx={{ fontWeight: 800 }}>
                   Executive Reports & Analytics
                 </Typography>
@@ -352,13 +353,13 @@ export default function Reports() {
             </Stack>
           </Box>
 
-          <Stack direction="row" spacing={1.5} alignItems="center">
+          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} alignItems={{ xs: 'stretch', sm: 'center' }} flexWrap="wrap" useFlexGap>
             <Chip
               icon={isAdmin ? <AdminPanelSettingsIcon fontSize="small" /> : <StorefrontIcon fontSize="small" />}
               label={isAdmin ? 'Super Admin Access' : `Franchise: ${user?.franchise_name || 'My Branch'}`}
               color={isAdmin ? 'primary' : 'default'}
               variant="outlined"
-              sx={{ fontWeight: 600, px: 0.5 }}
+              sx={{ fontWeight: 600, px: 0.5, alignSelf: { xs: 'flex-start', sm: 'center' }, maxWidth: '100%' }}
             />
             <Button
               variant="contained"
@@ -372,6 +373,7 @@ export default function Reports() {
                 py: 1,
                 fontWeight: 700,
                 boxShadow: '0 4px 14px rgba(13, 92, 69, 0.25)',
+                width: { xs: '100%', sm: 'auto' },
               }}
             >
               {exporting ? 'Exporting...' : 'Export Excel'}
@@ -380,9 +382,9 @@ export default function Reports() {
         </Stack>
 
         {/* Executive KPI Metric Cards */}
-        <Grid container spacing={2.5} sx={{ mt: 1 }}>
-          <Grid item xs={12} sm={6} md={3}>
-            <Card className="report-kpi-card">
+        <Grid container spacing={{ xs: 1.5, sm: 2.5 }} sx={{ mt: 1 }}>
+          <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
+            <Card className="report-kpi-card" sx={{ height: '100%' }}>
               <CardContent sx={{ p: '0 !important' }}>
                 <Stack direction="row" justifyContent="space-between" alignItems="center">
                   <Box>
@@ -404,8 +406,8 @@ export default function Reports() {
             </Card>
           </Grid>
 
-          <Grid item xs={12} sm={6} md={3}>
-            <Card className="report-kpi-card">
+          <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
+            <Card className="report-kpi-card" sx={{ height: '100%' }}>
               <CardContent sx={{ p: '0 !important' }}>
                 <Stack direction="row" justifyContent="space-between" alignItems="center">
                   <Box>
@@ -431,8 +433,8 @@ export default function Reports() {
             </Card>
           </Grid>
 
-          <Grid item xs={12} sm={6} md={3}>
-            <Card className="report-kpi-card">
+          <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
+            <Card className="report-kpi-card" sx={{ height: '100%' }}>
               <CardContent sx={{ p: '0 !important' }}>
                 <Stack direction="row" justifyContent="space-between" alignItems="center">
                   <Box>
@@ -454,8 +456,8 @@ export default function Reports() {
             </Card>
           </Grid>
 
-          <Grid item xs={12} sm={6} md={3}>
-            <Card className="report-kpi-card">
+          <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
+            <Card className="report-kpi-card" sx={{ height: '100%' }}>
               <CardContent sx={{ p: '0 !important' }}>
                 <Stack direction="row" justifyContent="space-between" alignItems="center">
                   <Box>
@@ -502,9 +504,9 @@ export default function Reports() {
         </Box>
 
         {/* Filter Control Bar */}
-        <Paper className="report-filter-box" sx={{ p: 2.5, mt: 2.5 }}>
+        <Paper className="report-filter-box" sx={{ p: { xs: 2, sm: 2.5 }, mt: 2.5 }}>
           <Stack spacing={2}>
-            <Stack direction="row" alignItems="center" justifyContent="space-between">
+            <Stack direction={{ xs: 'column', sm: 'row' }} alignItems={{ xs: 'flex-start', sm: 'center' }} justifyContent="space-between" spacing={1}>
               <Stack direction="row" alignItems="center" spacing={1}>
                 <FilterListIcon color="primary" fontSize="small" />
                 <Typography variant="subtitle2" fontWeight={700} color="#0f3d2f">
@@ -523,7 +525,7 @@ export default function Reports() {
             </Stack>
 
             <Grid container spacing={2} alignItems="center">
-              <Grid item xs={12} sm={6} md={3}>
+              <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                 <TextField
                   fullWidth
                   size="small"
@@ -539,7 +541,7 @@ export default function Reports() {
                 />
               </Grid>
 
-              <Grid item xs={12} sm={6} md={3}>
+              <Grid size={{ xs: 12, sm: 6, md: 3 }}>
                 <TextField
                   fullWidth
                   size="small"
@@ -555,7 +557,7 @@ export default function Reports() {
                 />
               </Grid>
 
-              <Grid item xs={12} sm={12} md={6}>
+              <Grid size={{ xs: 12, md: 6 }}>
                 <TextField
                   fullWidth
                   size="small"

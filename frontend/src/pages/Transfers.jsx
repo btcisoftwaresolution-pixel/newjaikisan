@@ -125,32 +125,32 @@ export default function Transfers() {
   return (
     <Stack spacing={2}>
       {isAdmin && (
-        <Paper className="surface-card" sx={{ p: 3 }}>
+        <Paper className="surface-card" sx={{ p: { xs: 2, sm: 3 } }}>
           <Typography variant="h5" className="page-title">Stock Transfer Entry</Typography>
           {msg && <Alert severity="success" sx={{ my: 1 }}>{msg}</Alert>}
           {err && <Alert severity="error" sx={{ my: 1 }}>{err}</Alert>}
           <form onSubmit={submit}>
-            <Grid container spacing={2} sx={{ mt: 1 }}>
-              <Grid item xs={12} md={3}>
+            <Grid container spacing={2} sx={{ mt: 1 }} alignItems="stretch">
+              <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
                 <TextField required select fullWidth label="Source Franchise" value={form.source_franchise_id} onChange={(e) => set('source_franchise_id', e.target.value)}>
                   {fr.map((f) => <MenuItem key={f.id} value={f.id}>{f.franchise_name}</MenuItem>)}
                 </TextField>
               </Grid>
-              <Grid item xs={12} md={3}>
+              <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
                 <TextField required select fullWidth label="Destination Franchise" value={form.destination_franchise_id} onChange={(e) => set('destination_franchise_id', e.target.value)}>
                   {fr.filter((f) => String(f.id) !== String(form.source_franchise_id)).map((f) => <MenuItem key={f.id} value={f.id}>{f.franchise_name}</MenuItem>)}
                 </TextField>
               </Grid>
-              <Grid item xs={12} md={4}>
+              <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
                 <TextField required select fullWidth label="Product Model" value={form.product_model_id} onChange={(e) => set('product_model_id', e.target.value)}>
                   {models.map((m) => <MenuItem key={m.model_id} value={m.model_id}>{m.product_name} / {m.model_name} / {m.size}</MenuItem>)}
                 </TextField>
               </Grid>
-              <Grid item xs={12} md={1}>
+              <Grid size={{ xs: 12, sm: 3, lg: 1.5 }}>
                 <TextField required type="number" fullWidth label="Qty" value={form.qty} onChange={(e) => set('qty', e.target.value)} />
               </Grid>
-              <Grid item xs={12} md={1}>
-                <Button type="submit" variant="contained" disabled={loading}>Send</Button>
+              <Grid size={{ xs: 12, sm: 3, lg: 1.5 }} sx={{ display: 'flex' }}>
+                <Button type="submit" variant="contained" fullWidth disabled={loading} sx={{ minHeight: 44 }}>Send</Button>
               </Grid>
             </Grid>
           </form>
