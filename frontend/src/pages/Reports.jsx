@@ -184,7 +184,7 @@ function getPresetDates(presetType) {
   }
   if (presetType === 'last30') {
     const start30 = new Date(now);
-    start30.setDate(start30.getDate() - 30);
+    start30.setDate(start30.getDate() - 29);
     return { start: formatIsoDate(start30), end: todayStr };
   }
   return { start: '', end: '' };
@@ -255,7 +255,7 @@ export default function Reports() {
             if (rowDate < s) return false;
           }
           if (endDate) {
-            const e = new Date(`${endDate}T23:59:59`);
+            const e = new Date(`${endDate}T23:59:59.999`);
             if (rowDate > e) return false;
           }
         }
@@ -445,7 +445,7 @@ export default function Reports() {
                       {activeDateFilterText || 'All Time'}
                     </Typography>
                     <Typography variant="caption" color="text.secondary">
-                      Normal Format: DD/MM/YYYY
+                      Display Format: DD/MM/YYYY
                     </Typography>
                   </Box>
                   <Box className="report-kpi-icon">
@@ -510,18 +510,28 @@ export default function Reports() {
               <Stack direction="row" alignItems="center" spacing={1}>
                 <FilterListIcon color="primary" fontSize="small" />
                 <Typography variant="subtitle2" fontWeight={700} color="#0f3d2f">
-                  Granular Date Range & Search Controls
+                  Date Range & Search Filters
                 </Typography>
               </Stack>
-              {activeDateFilterText && (
-                <Chip
-                  icon={<CalendarTodayIcon style={{ fontSize: 14 }} />}
-                  label={activeDateFilterText}
-                  color="primary"
-                  size="small"
-                  sx={{ fontWeight: 600 }}
-                />
-              )}
+              <Stack direction="row" spacing={1} flexWrap="wrap" useFlexGap>
+                {['inventory', 'stock'].includes(tabs[tab].key) && (
+                  <Chip
+                    label="Live Stock Snapshot (No Date Column)"
+                    size="small"
+                    variant="outlined"
+                    sx={{ fontWeight: 600 }}
+                  />
+                )}
+                {activeDateFilterText && (
+                  <Chip
+                    icon={<CalendarTodayIcon style={{ fontSize: 14 }} />}
+                    label={activeDateFilterText}
+                    color="primary"
+                    size="small"
+                    sx={{ fontWeight: 600 }}
+                  />
+                )}
+              </Stack>
             </Stack>
 
             <Grid container spacing={2} alignItems="center">
@@ -537,6 +547,7 @@ export default function Reports() {
                     setActivePreset('');
                     setPage(0);
                   }}
+                  inputProps={{ max: endDate || undefined }}
                   InputLabelProps={{ shrink: true }}
                 />
               </Grid>
@@ -553,6 +564,7 @@ export default function Reports() {
                     setActivePreset('');
                     setPage(0);
                   }}
+                  inputProps={{ min: startDate || undefined }}
                   InputLabelProps={{ shrink: true }}
                 />
               </Grid>
@@ -561,12 +573,14 @@ export default function Reports() {
                 <TextField
                   fullWidth
                   size="small"
+                  label="Search Records"
                   placeholder="Search by invoice, franchise, customer, product..."
                   value={search}
                   onChange={(e) => {
                     setSearch(e.target.value);
                     setPage(0);
                   }}
+                  InputLabelProps={{ shrink: true }}
                   InputProps={{
                     startAdornment: (
                       <InputAdornment position="start">
@@ -579,7 +593,7 @@ export default function Reports() {
             </Grid>
 
             {/* Quick Filter Preset Chips */}
-            <Stack direction="row" spacing={1} alignItems="center" flexWrap="wrap" gap={1} sx={{ pt: 0.5 }}>
+            <Stack direction="row" alignItems="center" flexWrap="wrap" useFlexGap gap={1} sx={{ pt: 0.5 }}>
               <Typography variant="caption" color="text.secondary" fontWeight={700} sx={{ mr: 0.5 }}>
                 Quick Presets:
               </Typography>

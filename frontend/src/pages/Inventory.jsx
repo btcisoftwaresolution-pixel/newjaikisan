@@ -102,6 +102,9 @@ export default function Inventory() {
     }
   }
 
+  const selectSx = { '& .MuiSelect-select': { overflow: 'hidden', textOverflow: 'ellipsis' } };
+  const selectMenuProps = { MenuProps: { PaperProps: { sx: { maxWidth: 'min(92vw, 480px)' } } } };
+
   const keys = ['franchise_name', 'product_name', 'model_name', 'size', 'quantity'];
   return (
     <Stack spacing={2}>
@@ -109,7 +112,28 @@ export default function Inventory() {
         <Typography variant="h5" className="page-title">Inventory {isAdmin ? 'Allocate' : 'View'}</Typography>
         {msg && <Alert severity="success" sx={{ my: 1 }}>{msg}</Alert>}
         {err && <Alert severity="error" sx={{ my: 1 }}>{err}</Alert>}
-        {isAdmin && <form onSubmit={submit}><Grid container spacing={2} sx={{ mt: 1 }} alignItems="stretch"><Grid size={{ xs: 12, sm: 6, lg: 4 }}><TextField required select fullWidth label="Franchise" value={form.franchise_id} onChange={(e) => set('franchise_id', e.target.value)}>{fr.map((f) => <MenuItem key={f.id} value={f.id}>{f.franchise_name} - {f.city}</MenuItem>)}</TextField></Grid><Grid size={{ xs: 12, sm: 6, lg: 4 }}><TextField required select fullWidth label="Product Model" value={form.product_model_id} onChange={(e) => set('product_model_id', e.target.value)}>{models.map((m) => <MenuItem key={m.model_id} value={m.model_id}>{m.product_name} / {m.model_name} / {m.size}</MenuItem>)}</TextField></Grid><Grid size={{ xs: 12, sm: 4, lg: 2 }}><TextField required type="number" fullWidth label="Quantity" value={form.quantity} onChange={(e) => set('quantity', e.target.value)} /></Grid><Grid size={{ xs: 12, sm: 8, lg: 2 }} sx={{ display: 'flex' }}><Button type="submit" variant="contained" fullWidth sx={{ minHeight: 44 }}>Allocate</Button></Grid></Grid></form>}
+        {isAdmin && (
+          <form onSubmit={submit}>
+            <Grid container spacing={2} sx={{ mt: 1 }} alignItems="stretch">
+              <Grid size={{ xs: 12, sm: 6, md: 4 }} sx={{ minWidth: 0 }}>
+                <TextField required select fullWidth label="Franchise" value={form.franchise_id} onChange={(e) => set('franchise_id', e.target.value)} sx={selectSx} SelectProps={selectMenuProps}>
+                  {fr.map((f) => <MenuItem key={f.id} value={f.id}>{f.franchise_name} - {f.city}</MenuItem>)}
+                </TextField>
+              </Grid>
+              <Grid size={{ xs: 12, sm: 6, md: 4 }} sx={{ minWidth: 0 }}>
+                <TextField required select fullWidth label="Product Model" value={form.product_model_id} onChange={(e) => set('product_model_id', e.target.value)} sx={selectSx} SelectProps={selectMenuProps}>
+                  {models.map((m) => <MenuItem key={m.model_id} value={m.model_id}>{m.product_name} / {m.model_name} / {m.size}</MenuItem>)}
+                </TextField>
+              </Grid>
+              <Grid size={{ xs: 12, sm: 6, md: 2 }} sx={{ minWidth: 0 }}>
+                <TextField required type="number" fullWidth label="Quantity" value={form.quantity} onChange={(e) => set('quantity', e.target.value)} />
+              </Grid>
+              <Grid size={{ xs: 12, sm: 6, md: 2 }} sx={{ display: 'flex' }}>
+                <Button type="submit" variant="contained" fullWidth sx={{ minHeight: 44 }}>Allocate</Button>
+              </Grid>
+            </Grid>
+          </form>
+        )}
       </Paper>
       <Paper className="surface-card" sx={{ p: 2 }}>
         <Typography variant="h6" sx={{ mb: 2 }}>Inventory List</Typography>

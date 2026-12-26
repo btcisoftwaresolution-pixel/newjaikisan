@@ -188,7 +188,6 @@ exports.deleteInventoryItem = async (req, res) => {
       await conn.rollback();
       return res.status(404).json({ message: 'Inventory entry not found' });
     }
-    await conn.query('UPDATE inventory SET quantity = 0 WHERE id = ?', [req.params.id]);
     await logInventoryMovement(conn, {
       movementType: 'Inventory Removal',
       referenceType: 'inventory',
@@ -199,6 +198,7 @@ exports.deleteInventoryItem = async (req, res) => {
       balanceAfter: 0,
       notes: 'Admin inventory removal',
     });
+    await conn.query('DELETE FROM inventory WHERE id = ?', [req.params.id]);
     await conn.commit();
     res.json({ message: 'Inventory entry removed' });
   } catch (error) {

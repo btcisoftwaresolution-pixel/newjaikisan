@@ -27,14 +27,25 @@ export default function AppLayout() {
   const theme = useTheme();
   const mobile = useMediaQuery(theme.breakpoints.down('md'));
   const [open, setOpen] = useState(false);
+  const [loggingOut, setLoggingOut] = useState(false);
   const isAdmin = user?.role_name === 'Super Admin' || user?.role_name === 'Company Admin';
   const visibleLinks = links.filter(([, , , adminOnly]) => isAdmin || !adminOnly);
   const initials = (user?.name || 'J K').split(' ').map((part) => part[0]).join('').slice(0, 2).toUpperCase();
   const closeAndNavigate = (path) => { nav(path); setOpen(false); };
   const handleLogout = async () => {
-    try { await api.post('/auth/logout'); } catch (_) { /* Local logout still protects the client if the network is unavailable. */ }
+    if (loggingOut) return;
+    setLoggingOut(true);
+    const token = localStorage.getItem('token');
     dispatch(logout());
-    nav('/login');
+    nav('/login', { replace: true });
+    if (token) {
+      try {
+        await api.post('/auth/logout', {}, { headers: { Authorization: `Bearer ${token}` } });
+      } catch (_) {
+        /* Local logout already protects the client if the network or token is unavailable. */
+      }
+    }
+    setLoggingOut(false);
   };
 
   const navigation = (
@@ -111,7 +122,7 @@ export default function AppLayout() {
             New Jai Kisan franchise operations platform
           </Typography>
         </Box>
-        {user && <Stack direction="row" spacing={{ xs: 0.75, sm: 1.25 }} alignItems="center" sx={{ flexShrink: 0 }}><Chip label={user.role_name || 'Team member'} size="small" variant="outlined" sx={{ display: { xs: 'none', sm: 'flex' } }} /><Tooltip title={`${user.name || 'User'} — Sign out`}><IconButton onClick={handleLogout} aria-label="Logout" sx={{ width: 42, height: 42 }}><Avatar sx={{ width: 32, height: 32, bgcolor: 'primary.main', fontSize: 12, fontWeight: 800 }}>{initials}</Avatar></IconButton></Tooltip></Stack>}
+        {user && Boolean(localStorage.getItem('token')) && <Stack direction="row" spacing={{ xs: 0.75, sm: 1.25 }} alignItems="center" sx={{ flexShrink: 0 }}><Chip label={user.role_name || 'Team member'} size="small" variant="outlined" sx={{ display: { xs: 'none', sm: 'flex' } }} /><Tooltip title={`${user.name || 'User'} — Sign out`}><IconButton onClick={handleLogout} disabled={loggingOut} aria-label="Logout" sx={{ width: 42, height: 42 }}><Avatar sx={{ width: 32, height: 32, bgcolor: 'primary.main', fontSize: 12, fontWeight: 800 }}>{initials}</Avatar></IconButton></Tooltip></Stack>}
       </Toolbar>
     </AppBar>
     <Drawer variant={mobile ? 'temporary' : 'permanent'} open={mobile ? open : true} onClose={() => setOpen(false)} ModalProps={{ keepMounted: true }} sx={{ width: { md: drawerWidth.md, lg: drawerWidth.lg }, flexShrink: 0, '& .MuiDrawer-paper': { width: { xs: 272, md: drawerWidth.md, lg: drawerWidth.lg }, maxWidth: '85vw', boxSizing: 'border-box' } }}>{navigation}</Drawer>

@@ -144,6 +144,9 @@ export default function Requests() {
     }
   }
 
+  const selectSx = { '& .MuiSelect-select': { overflow: 'hidden', textOverflow: 'ellipsis' } };
+  const selectMenuProps = { MenuProps: { PaperProps: { sx: { maxWidth: 'min(92vw, 480px)' } } } };
+
   const keys = ['id', 'franchise_name', 'product_name', 'model_name', 'size', 'qty', 'status', 'remarks'];
 
   return (
@@ -155,21 +158,21 @@ export default function Requests() {
         <form onSubmit={submit}>
           <Grid container spacing={2} sx={{ mt: 1 }}>
             {isAdmin && (
-              <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
-                <TextField required select fullWidth label="Franchise" value={form.franchise_id} onChange={(e) => set('franchise_id', e.target.value)}>
+              <Grid size={{ xs: 12, sm: 6, md: 3 }} sx={{ minWidth: 0 }}>
+                <TextField required select fullWidth label="Franchise" value={form.franchise_id} onChange={(e) => set('franchise_id', e.target.value)} sx={selectSx} SelectProps={selectMenuProps}>
                   {fr.map((f) => <MenuItem key={f.id} value={f.id}>{f.franchise_name}</MenuItem>)}
                 </TextField>
               </Grid>
             )}
-            <Grid size={{ xs: 12, sm: 6, lg: isAdmin ? 4 : 5 }}>
-              <TextField required select fullWidth label="Product Model" value={form.product_model_id} onChange={(e) => set('product_model_id', e.target.value)}>
+            <Grid size={{ xs: 12, sm: 6, md: isAdmin ? 4 : 5 }} sx={{ minWidth: 0 }}>
+              <TextField required select fullWidth label="Product Model" value={form.product_model_id} onChange={(e) => set('product_model_id', e.target.value)} sx={selectSx} SelectProps={selectMenuProps}>
                 {models.map((m) => <MenuItem key={m.model_id} value={m.model_id}>{m.product_name} / {m.model_name} / {m.size}</MenuItem>)}
               </TextField>
             </Grid>
-            <Grid size={{ xs: 12, sm: 4, lg: 2 }}>
+            <Grid size={{ xs: 12, sm: isAdmin ? 4 : 6, md: 2 }} sx={{ minWidth: 0 }}>
               <TextField required type="number" fullWidth label="Qty" value={form.qty} onChange={(e) => set('qty', e.target.value)} />
             </Grid>
-            <Grid size={{ xs: 12, sm: 8, lg: isAdmin ? 3 : 5 }}>
+            <Grid size={{ xs: 12, sm: isAdmin ? 8 : 12, md: isAdmin ? 3 : 5 }} sx={{ minWidth: 0 }}>
               <TextField fullWidth label="Remarks" value={form.remarks} onChange={(e) => set('remarks', e.target.value)} />
             </Grid>
             <Grid size={{ xs: 12 }}>

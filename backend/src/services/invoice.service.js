@@ -57,10 +57,10 @@ function renderCommercialInvoice(doc, sale, items) {
   }
 
   function drawFooter(page, pageCount) {
-    const y = doc.page.height - 41;
+    const y = doc.page.height - 54;
     doc.strokeColor('#dce7e1').lineWidth(0.6).moveTo(left, y - 8).lineTo(right, y - 8).stroke();
-    doc.font('Helvetica').fontSize(7.5).fillColor('#65786f').text('Thank you for choosing New Jai Kisan. This is a computer-generated invoice.', left, y, { width: 370 });
-    doc.text(`Page ${page} of ${pageCount}`, right - 90, y, { width: 90, align: 'right' });
+    doc.font('Helvetica').fontSize(7.5).fillColor('#65786f').text('Thank you for choosing New Jai Kisan. This is a computer-generated invoice.', left, y, { width: 370, lineBreak: false });
+    doc.text(`Page ${page} of ${pageCount}`, right - 90, y, { width: 90, align: 'right', lineBreak: false });
   }
 
   function drawTableHeader(y) {
@@ -117,7 +117,7 @@ function renderCommercialInvoice(doc, sale, items) {
     (total, item) => total + Number(item.amount ?? Number(item.qty || 0) * Number(item.rate || 0)),
     0
   );
-  if (y + 145 > doc.page.height - 50) {
+  if (y + 100 > doc.page.height - 65) {
     doc.addPage();
     drawHeader();
     y = 122;

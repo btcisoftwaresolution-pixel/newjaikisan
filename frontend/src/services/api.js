@@ -35,8 +35,15 @@ api.interceptors.request.use((config) => {
 api.interceptors.response.use(
   (response) => response,
   (error) => {
+    const status = error.response?.status;
     const message = error.response?.data?.message;
-    if (error.response?.status === 401 && message === 'Invalid or expired token') {
+    const requestUrl = String(error.config?.url || '');
+    const isAuthEndpoint = requestUrl.includes('auth/login') || requestUrl.includes('auth/logout');
+    if (
+      status === 401 &&
+      !isAuthEndpoint &&
+      (message === 'Invalid or expired token' || message === 'Token required')
+    ) {
       localStorage.removeItem('token');
       localStorage.removeItem('user');
       if (window.location.pathname !== '/login') {

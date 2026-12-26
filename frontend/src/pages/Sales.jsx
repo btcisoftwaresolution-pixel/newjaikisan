@@ -39,7 +39,7 @@ export default function Sales() {
   const isAdmin = user?.role_name === 'Super Admin' || user?.role_name === 'Company Admin';
   const [rows, setRows] = useState([]);
   const [fr, setFr] = useState([]);
-  const [products, setProducts] = useState([]);
+  const [inventory, setInventory] = useState([]);
   const [form, setForm] = useState({ franchise_id: '', customer_name: '', payment_type: 'Cash', product_model_id: '', qty: 1, rate: '' });
   const [msg, setMsg] = useState('');
   const [err, setErr] = useState('');
@@ -55,16 +55,34 @@ export default function Sales() {
   const [invoiceLoading, setInvoiceLoading] = useState(false);
   const invoiceRef = useRef(null);
 
-  const models = useMemo(() => products.filter((p) => p.model_id), [products]);
-  const selected = models.find((m) => String(m.model_id) === String(form.product_model_id));
+  const models = useMemo(() => {
+    const inStock = inventory.filter((item) => Number(item.quantity) > 0);
+    if (isAdmin) {
+      if (form.franchise_id) {
+        return inStock.filter((item) => String(item.franchise_id) === String(form.franchise_id));
+      }
+      const byModel = new Map();
+      for (const item of inStock) {
+        const key = String(item.product_model_id);
+        const existing = byModel.get(key);
+        if (existing) {
+          existing.quantity = Number(existing.quantity) + Number(item.quantity);
+        } else {
+          byModel.set(key, { ...item, quantity: Number(item.quantity) });
+        }
+      }
+      return Array.from(byModel.values());
+    }
+    return inStock;
+  }, [inventory, isAdmin, form.franchise_id]);
 
   const load = async () => {
     setLoading(true);
     try {
-      const [salesRes, franchisesRes, productsRes] = await Promise.all([api.get('/sales'), api.get('/franchises'), api.get('/products')]);
+      const [salesRes, franchisesRes, inventoryRes] = await Promise.all([api.get('/sales'), api.get('/franchises'), api.get('/inventory')]);
       setRows(salesRes.data);
       setFr(franchisesRes.data);
-      setProducts(productsRes.data);
+      setInventory(Array.isArray(inventoryRes.data) ? inventoryRes.data : []);
     } catch (e) {
       setErr(e.response?.data?.message || e.message || 'Unable to load sales');
     } finally {
@@ -130,21 +148,6 @@ export default function Sales() {
 
   function printInvoice() {
     if (!invoiceRef.current) return;
-    const styleId = 'invoice-print-styles';
-    let styleEl = document.getElementById(styleId);
-    if (!styleEl) {
-      styleEl = document.createElement('style');
-      styleEl.id = styleId;
-      styleEl.innerHTML = `
-        @page { size: A4 portrait; margin: 20mm; }
-        @media print {
-          body * { visibility: hidden !important; }
-          .invoice-printable, .invoice-printable * { visibility: visible !important; }
-          .invoice-printable { position: absolute; left: 0; top: 0; width: 100%; }
-        }
-      `;
-      document.head.appendChild(styleEl);
-    }
     window.print();
   }
 
@@ -199,6 +202,9 @@ export default function Sales() {
     }
   }
 
+  const selectSx = { '& .MuiSelect-select': { overflow: 'hidden', textOverflow: 'ellipsis' } };
+  const selectMenuProps = { MenuProps: { PaperProps: { sx: { maxWidth: 'min(92vw, 480px)' } } } };
+
   const keys = ['id', 'invoice_no', 'franchise_name', 'customer_name', 'payment_type', 'total_amount', 'created_at'];
 
   return (
@@ -210,24 +216,66 @@ export default function Sales() {
         <form onSubmit={submit}>
           <Grid container spacing={2} sx={{ mt: 1 }} alignItems="stretch">
             {isAdmin && (
-              <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
-                <TextField required select fullWidth label="Franchise" value={form.franchise_id} onChange={(e) => set('franchise_id', e.target.value)}>
+              <Grid size={{ xs: 12, sm: 6, lg: 3 }} sx={{ minWidth: 0 }}>
+                <TextField
+                  required
+                  select
+                  fullWidth
+                  label="Franchise"
+                  value={form.franchise_id}
+                  onChange={(e) => {
+                    const nextFranchiseId = e.target.value;
+                    const stillAvailable = inventory.some(
+                      (item) =>
+                        String(item.franchise_id) === String(nextFranchiseId) &&
+                        String(item.product_model_id) === String(form.product_model_id) &&
+                        Number(item.quantity) > 0
+                    );
+                    setForm((prev) => ({
+                      ...prev,
+                      franchise_id: nextFranchiseId,
+                      product_model_id: stillAvailable ? prev.product_model_id : '',
+                      rate: stillAvailable ? prev.rate : '',
+                    }));
+                  }}
+                  sx={selectSx}
+                  SelectProps={selectMenuProps}
+                >
                   {fr.map((f) => <MenuItem key={f.id} value={f.id}>{f.franchise_name}</MenuItem>)}
                 </TextField>
               </Grid>
             )}
-            <Grid size={{ xs: 12, sm: 6, lg: isAdmin ? 3 : 4 }}>
+            <Grid size={{ xs: 12, sm: 6, lg: isAdmin ? 3 : 4 }} sx={{ minWidth: 0 }}>
               <TextField required fullWidth label="Customer Name" value={form.customer_name} onChange={(e) => set('customer_name', e.target.value)} />
             </Grid>
-            <Grid size={{ xs: 12, sm: 4, lg: 2 }}>
+            <Grid size={{ xs: 12, sm: 4, lg: 2 }} sx={{ minWidth: 0 }}>
               <TextField select fullWidth label="Payment" value={form.payment_type} onChange={(e) => set('payment_type', e.target.value)}>
                 <MenuItem value="Cash">Cash</MenuItem>
                 <MenuItem value="Online">Online</MenuItem>
               </TextField>
             </Grid>
-            <Grid size={{ xs: 12, sm: 8, lg: isAdmin ? 4 : 6 }}>
-              <TextField required select fullWidth label="Product Model" value={form.product_model_id} onChange={(e) => setForm({ ...form, product_model_id: e.target.value, rate: '' })}>
-                {models.map((m) => <MenuItem key={m.model_id} value={m.model_id}>{m.product_name} / {m.model_name} / {m.size}</MenuItem>)}
+            <Grid size={{ xs: 12, sm: 8, lg: isAdmin ? 4 : 6 }} sx={{ minWidth: 0 }}>
+              <TextField
+                required
+                select
+                fullWidth
+                label="Product Model"
+                value={form.product_model_id}
+                onChange={(e) => setForm({ ...form, product_model_id: e.target.value, rate: '' })}
+                sx={selectSx}
+                SelectProps={selectMenuProps}
+              >
+                {models.length === 0 ? (
+                  <MenuItem disabled value="">
+                    {isAdmin && form.franchise_id ? 'No available stock for selected franchise' : 'No available stock'}
+                  </MenuItem>
+                ) : (
+                  models.map((m) => (
+                    <MenuItem key={`${m.franchise_id || 'all'}-${m.product_model_id}`} value={m.product_model_id}>
+                      {m.product_name} / {m.model_name}{m.size ? ` / ${m.size}` : ''} (Stock: {m.quantity})
+                    </MenuItem>
+                  ))
+                )}
               </TextField>
             </Grid>
             <Grid size={{ xs: 12, sm: 3, lg: 2 }}>

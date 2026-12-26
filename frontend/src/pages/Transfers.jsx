@@ -120,6 +120,9 @@ export default function Transfers() {
     }
   }
 
+  const selectSx = { '& .MuiSelect-select': { overflow: 'hidden', textOverflow: 'ellipsis' } };
+  const selectMenuProps = { MenuProps: { PaperProps: { sx: { maxWidth: 'min(92vw, 480px)' } } } };
+
   const keys = ['id', 'transfer_no', 'source_franchise_name', 'destination_franchise_name', 'status', 'created_at'];
 
   return (
@@ -131,22 +134,22 @@ export default function Transfers() {
           {err && <Alert severity="error" sx={{ my: 1 }}>{err}</Alert>}
           <form onSubmit={submit}>
             <Grid container spacing={2} sx={{ mt: 1 }} alignItems="stretch">
-              <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
-                <TextField required select fullWidth label="Source Franchise" value={form.source_franchise_id} onChange={(e) => set('source_franchise_id', e.target.value)}>
+              <Grid size={{ xs: 12, sm: 6, lg: 3 }} sx={{ minWidth: 0 }}>
+                <TextField required select fullWidth label="Source Franchise" value={form.source_franchise_id} onChange={(e) => set('source_franchise_id', e.target.value)} sx={selectSx} SelectProps={selectMenuProps}>
                   {fr.map((f) => <MenuItem key={f.id} value={f.id}>{f.franchise_name}</MenuItem>)}
                 </TextField>
               </Grid>
-              <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
-                <TextField required select fullWidth label="Destination Franchise" value={form.destination_franchise_id} onChange={(e) => set('destination_franchise_id', e.target.value)}>
+              <Grid size={{ xs: 12, sm: 6, lg: 3 }} sx={{ minWidth: 0 }}>
+                <TextField required select fullWidth label="Destination Franchise" value={form.destination_franchise_id} onChange={(e) => set('destination_franchise_id', e.target.value)} sx={selectSx} SelectProps={selectMenuProps}>
                   {fr.filter((f) => String(f.id) !== String(form.source_franchise_id)).map((f) => <MenuItem key={f.id} value={f.id}>{f.franchise_name}</MenuItem>)}
                 </TextField>
               </Grid>
-              <Grid size={{ xs: 12, sm: 6, lg: 3 }}>
-                <TextField required select fullWidth label="Product Model" value={form.product_model_id} onChange={(e) => set('product_model_id', e.target.value)}>
+              <Grid size={{ xs: 12, sm: 6, lg: 3 }} sx={{ minWidth: 0 }}>
+                <TextField required select fullWidth label="Product Model" value={form.product_model_id} onChange={(e) => set('product_model_id', e.target.value)} sx={selectSx} SelectProps={selectMenuProps}>
                   {models.map((m) => <MenuItem key={m.model_id} value={m.model_id}>{m.product_name} / {m.model_name} / {m.size}</MenuItem>)}
                 </TextField>
               </Grid>
-              <Grid size={{ xs: 12, sm: 3, lg: 1.5 }}>
+              <Grid size={{ xs: 12, sm: 3, lg: 1.5 }} sx={{ minWidth: 0 }}>
                 <TextField required type="number" fullWidth label="Qty" value={form.qty} onChange={(e) => set('qty', e.target.value)} />
               </Grid>
               <Grid size={{ xs: 12, sm: 3, lg: 1.5 }} sx={{ display: 'flex' }}>
